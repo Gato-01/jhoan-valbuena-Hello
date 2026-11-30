@@ -23,7 +23,7 @@
 }
 
 .footer-section h3 {
-  color: #db3434;
+  color: #3490db;
   margin-bottom: 1rem;
   font-size: 1.2rem;
   position: relative;
@@ -56,7 +56,7 @@
 }
 
 .footer-section ul li a:hover {
-  color: #db3434;
+  color: #34acdb;
 }
 
 .social-links {
@@ -75,7 +75,7 @@
 }
 
 .social-links a:hover {
-  color: #db3434;
+  color: #34b4db;
   transform: translateX(5px);
 }
 
@@ -89,7 +89,7 @@
   padding: 1rem 0;
   background: rgba(0, 0, 0, 0.2);
   margin-top: 2rem;
-    color: #db3434;
+    color: #34acdb;
 }
 
 /* Iconos de Font Awesome (asegúrate de incluirlo en tu proyecto) */

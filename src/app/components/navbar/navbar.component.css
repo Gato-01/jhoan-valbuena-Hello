@@ -1,6 +1,6 @@
 .navbar {
-  background: #000000;
-  padding: 1rem;
+  background: transparent;
+  padding: 2rem;
   position: fixed;
   top: 0;
   left: 0;
@@ -55,6 +55,6 @@
 
 
  .main-content {
-  margin-top: 60px; /* Igual a la altura de tu navbar */
+  
   min-height: calc(100vh - 60px); /* Opcional: para que ocupe el resto de la pantalla */
 }

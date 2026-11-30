@@ -1,6 +1,6 @@
 /* home.component.css */
 .hero-section {
-  width: 100%;
+  width: 100%;  
   min-height: 100vh;
   background-size: cover;
   background-position: center;
@@ -9,15 +9,27 @@
   justify-content: center;
   color: white;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index:0;
 }
 
 .hero-content {
-  background-color: rgba(0, 0, 0, 0.7);
+  
   padding: 3rem;
   border-radius: 15px;
-  backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);  
   max-width: 800px;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-content h1 {
@@ -25,7 +37,7 @@
   font-size: 4rem;
   font-weight: 700;
   margin-bottom: 1rem;
-  background: linear-gradient(45deg, #e20202, #e64900);
+  background: linear-gradient(45deg, #ffffff, #095a7a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -51,11 +63,22 @@
   max-width: 800px;
   line-height: 1.6;
   color: #f1f1ec;
-  text-align: justify;
-  background-color: rgba(0, 0, 0, 0.7);
+  text-align: justify;  
   padding: 5.5rem;
   border-radius: 20px;
-  backdrop-filter: blur(5px);
-  border: 5px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);  
   max-width: 800px;
 }
+
+.pequeno{
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.grande{
+  font-size: 40px;
+  font-weight: bold ;
+  color: #095a7a;
+}
+
+.titulo

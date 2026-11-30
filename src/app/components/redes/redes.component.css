@@ -25,15 +25,56 @@
   background-color: #e9f5ff; /* Fondo azul claro */
   align-items: flex-end; /* Alinea contenido a la derecha */
   text-align: right;
+  margin: 0.6%;
+  padding: 3.0%;
+  text-align: right;
+  padding-right: 2rem;
 }
 
+
+.seccion-derecha ul {
+  display: inline-block; /* Hace que la lista se ajuste al texto y no ocupe todo el ancho */
+  text-align: left; /* ¡IMPORTANTE! El texto de la lista se lee mejor a la izquierda */
+  margin-top: 10px;
+  padding-left: 20px; /* Espacio para los puntos */
+}
+
+.seccion-derecha li {
+  margin-bottom: 8px; /* Separación entre cada elemento de la lista */
+}
+/**
 .seccion h2 {
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
-  color: #333;
+  color: #c21111;
 }
-
+**/
 .seccion p {
   font-size: 1.1rem;
   max-width: 600px; /* Evita líneas muy largas */
+}
+
+.Topo{
+  color: #ffffff;
+}
+
+.Con{
+  color: #ffffff;
+}
+
+.contenedor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.I,
+.derecha {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .contenedor {
+    grid-template-columns: 1fr;
+  }
 }

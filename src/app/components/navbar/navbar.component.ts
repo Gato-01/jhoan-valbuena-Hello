@@ -6,9 +6,8 @@ import { RouterModule } from '@angular/router'; // Necesario para routerLink
     standalone: false,
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css'],
- 
+
 })
 export class NavbarComponent {
-
-}
  
+}

@@ -1,19 +1,18 @@
 <div class="redes-container">
-  <!-- Sección 1 (Mitad Izquierda) -->
-
-   <div class="seccion seccion-izquierda">
-    <h2 class="Topo">REDES</h2>
-    <p class="Con">Que es una red de conexion a internet</p>
-    <p class="Con">Una red de conexion a internet es el conjunto de dispositvos, medios (cable, fibra, wifi)
+  <section class="redes modulos">
+  <h2>Redes</h2>
+  <p>Contenido de las redes</p>
+  <p>Que es una red de conexion a internet</p>
+  <p>Una red de conexion a internet es el conjunto de dispositvos, medios (cable, fibra, wifi)
       y reglas que permiten la comunicacion entre dispositivos a traves de internet. Es decir "infraestrucutura + Regla"
+</p>
+  </section>
 
-    </p>
-    <!-- Agrega aquí cards, imágenes, etc. -->
-  </div>
+  <section class="redes modulos">
+    <h2>Protocolos</h2>
+    <p>Contenido para los protocolos</p>
 
-  <div class="seccion-derecha">
-    <h2 class="">Protocolos</h2>
-    <p>Los protocolos con el conjunto de reglas y convecciones que definen cómo se 
+     <p>Los protocolos con el conjunto de reglas y convecciones que definen cómo se 
       comunican los dispositos: Cómo se formatean los datos, cómo se envían, cómo 
       se reciben u cómo se manejan los errores.
           </p>
@@ -26,33 +25,40 @@
           <li>TCP/IP: Base de internet.</li>
           <li>DNS: Traduce nombres de dominios a direciones IP</li>
       </ul>
+    </section>
 
 
-
-      <p>
+    <section class="redes modulos">
+      <h2>Protocolos Packet tracert </h2>
       
-      </p>
-    <!-- Agrega aquí cards, imágenes, etc. -->
-  </div>
+      <div class="botones">
+        <button (click)="protocoloAbierto = 'http'">HTTP/HTTPS</button>
+        <button (click) ="protocoloAbierto = 'ftp'">FTP</button>
+        <button (click) ="protocoloAbierto = 'correo'">correo</button>
+        <button (click) ="protocoloAbierto = 'tcpip'">TCP/IP</button>
+        <button (click) ="protocoloAbierto = 'dns'">DNS</button>
+      </div>
+    </section>
 
-  <div class="contenedor">
-  <div class="I">Contenido de la izquierda
-    <p>Hola aqui va algo dentro de este contendio</p>
-  </div>
-  <div class="derecha">Contenido de la derecha
-    <p>Hola aqui va algo dentro de este contendio</p>
-  </div>
-</div>
+    <div 
+    class="modal"
+    *ngIf="protocoloAbierto"
+    (click)="protocoloAbierto = null">
+    >
 
-  <!-- Sección 3 (Mitad Izquierda) -->
-  <div class="seccion seccion-izquierda">
-    <h2>Protocolos</h2>
-    <p>Contenido sobre protocolos...</p>
-  </div>
+    <div class="ventana" (click)="$event.stopPropagation()">
+      <button class="cerrar" (click)="protocoloAbierto = null">Cerrar </button>
+    
+    <div *ngIf="protocoloAbierto === 'http'">
+      <h3>HTTP/HTTPS</h3>
+      <p>HTTP (Hypertext Transfer Protocol) y HTTPS (HTTP Secure) son protocolos de comunicación utilizados en la web. HTTP se utiliza para transferir datos entre un cliente (como un navegador web) y un servidor web, mientras que HTTPS es la versión segura de HTTP, que cifra los datos para proteger la privacidad y seguridad de la información transmitida.</p>
+      
+    </div>
+    
+    
+    
+    </div>
 
-  <!-- Sección 4 (Mitad Derecha) -->
-  <div class="seccion seccion-derecha">
-    <h2>Seguridad</h2>
-    <p>Contenido sobre firewalls, VPNs...</p>
-  </div>
+
+    </div>
 </div>

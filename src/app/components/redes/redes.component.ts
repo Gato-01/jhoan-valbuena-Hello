@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './redes.component.css'
 })
 export class RedesComponent {
-
+  protocoloAbierto: string | null = null;
 }

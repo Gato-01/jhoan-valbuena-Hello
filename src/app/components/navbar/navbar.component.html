@@ -1,16 +1,30 @@
 <nav class="navbar">
-  <ul>
-    <li><a routerLink="/" >Inicio</a></li>
-        <li><a routerLink="/redes">Redes</a></li>
-        <li><a routerLink="/bd">Bases de datos</a></li>
-        <li><a routerLink="/ciberseguridad">Ciberseguridad</a></li>
-        <li><a routerLink="/GitHub">Git hub</a></li>
-        <li><a routerLink="/python">python</a></li>
-        <li><a routerLink="/about">Acerca de</a></li>
-    <!-- Añade más rutas según necesites -->
-  </ul>
+  <div class="nav-inner">
+    <a routerLink="/" class="nav-brand" (click)="cerrarMenu()">Portafolio</a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      (click)="alternarMenu()"
+      [attr.aria-expanded]="menuAbierto"
+      aria-label="Abrir menú de navegación">
+      <span class="bar" [class.open]="menuAbierto"></span>
+      <span class="bar" [class.open]="menuAbierto"></span>
+      <span class="bar" [class.open]="menuAbierto"></span>
+    </button>
+
+    <ul class="nav-links" [class.open]="menuAbierto">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenu()">Inicio</a></li>
+      <li><a routerLink="/redes" routerLinkActive="active" (click)="cerrarMenu()">Redes</a></li>
+      <li><a routerLink="/bd" routerLinkActive="active" (click)="cerrarMenu()">Bases de datos</a></li>
+      <li><a routerLink="/ciberseguridad" routerLinkActive="active" (click)="cerrarMenu()">Ciberseguridad</a></li>
+      <li><a routerLink="/GitHub" routerLinkActive="active" (click)="cerrarMenu()">GitHub</a></li>
+      <li><a routerLink="/python" routerLinkActive="active" (click)="cerrarMenu()">Python</a></li>
+      <li><a routerLink="/about" routerLinkActive="active" (click)="cerrarMenu()">Acerca de</a></li>
+    </ul>
+  </div>
 </nav>
 
- <main class="main-content">  <!-- Contenedor principal -->
-  <router-outlet></router-outlet>  <!-- Aquí se renderizan tus componentes -->
+<main class="main-content">
+  <router-outlet></router-outlet>
 </main>

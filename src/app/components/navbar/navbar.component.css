@@ -1,60 +1,147 @@
 .navbar {
-  background: transparent;
-  padding: 2rem;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
+  box-sizing: border-box;
   z-index: 1000;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  /* Nuevas propiedades para centrado */
-  display: flex;
-  justify-content: center;
+  background: rgba(10, 20, 38, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
 }
 
-.navbar ul {
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
   display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 1rem;
+  position: relative;
+}
+
+.nav-brand {
+  display: none;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  /* Permite que el contenido se centre adecuadamente */
-  align-items: center;
 }
 
-/* El resto de tus estilos se mantiene igual */
-.navbar a {
-  color: rgb(30, 145, 233);
+.nav-links a {
+  color: #7dd3fc;
   text-decoration: none;
   font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  transition: background-color 0.3s;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.navbar a:hover {
-  background-color: #333;
+.nav-links a:hover {
+  background-color: rgba(56, 189, 248, 0.16);
+  color: #ffffff;
 }
 
-@media (max-width: 768px) {
-  .navbar ul {
+.nav-links a.active {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+/* Botón hamburguesa (solo móvil) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: rgba(15, 23, 42, 0.6);
+  cursor: pointer;
+}
+
+.nav-toggle .bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #e2e8f0;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle .bar.open:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle .bar.open:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle .bar.open:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+  .nav-inner {
+    justify-content: space-between;
+    padding: 0.7rem 1.15rem;
+  }
+
+  .nav-brand {
+    display: inline-block;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     flex-direction: column;
-    gap: 0.5rem;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 0.85rem 1.15rem 1.15rem;
+    background: rgba(10, 20, 38, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
   }
-  
-  /* Opcional: centrar texto en móvil */
-  .navbar a {
-    text-align: center;
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
     display: block;
+    text-align: left;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.98rem;
   }
 }
 
-.navbar a.active {
-  background-color: #007bff;
-}
-
-
- .main-content {
-  
-  min-height: calc(100vh - 60px); /* Opcional: para que ocupe el resto de la pantalla */
+.main-content {
+  min-height: calc(100vh - 60px);
 }

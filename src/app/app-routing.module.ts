@@ -12,9 +12,10 @@ const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'about', component: AboutComponent },
   { path: 'redes', component: RedesComponent },
-  {path: 'bd', component: BDComponent },
-  {path: 'Angular',component: AngularComponent},
-  {path: 'GitHub', component: GitHubComponent}
+  { path: 'bd', component: BDComponent },
+  { path: 'ciberseguridad', component: AngularComponent },
+  { path: 'Angular', redirectTo: 'ciberseguridad', pathMatch: 'full' },
+  { path: 'GitHub', component: GitHubComponent }
  
 ];
 

@@ -1,4 +1,293 @@
- <p *ngIf="edad >= 18">Usted puede ingresar.</p> 
- <p *ngIf="edad <= 18">you can´t </p>
+<div class="cyber-page">
+  <div class="cyber-container">
 
- 
+    <!-- HERO INTRODUCTORIO -->
+    <header class="cyber-hero">
+      <div class="hero-badges">
+        <span class="cyber-badge">Linux &amp; Kernel</span>
+        <span class="cyber-badge">Kali Linux</span>
+        <span class="cyber-badge">VirtualBox Lab</span>
+        <span class="cyber-badge">Nmap &amp; Seguridad</span>
+      </div>
+      <h1>Ciberseguridad desde Linux</h1>
+      <p>
+        Guía práctica de mis apuntes y laboratorios: fundamentos del sistema operativo Linux, montaje aislado de
+        <strong>Kali Linux en VirtualBox</strong>, manejo de consola, análisis de puertos con <strong>Nmap</strong>,
+        ingeniería social y privacidad de red.
+      </p>
+    </header>
+
+    <!-- MÓDULO 1: FUNDAMENTOS DE LINUX + ÁRBOL DE DIRECTORIOS -->
+    <section class="cyber-module">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Módulo 01</span>
+          <h2>Fundamentos de Linux y Kali</h2>
+          <p class="module-desc">
+            <strong>Linux</strong> es un <em>kernel</em> (núcleo) de código abierto y gratuito. Al combinarlo con herramientas
+            y aplicaciones surgen las <strong>distribuciones (distros)</strong>, como <strong>Kali Linux</strong> para auditoría y seguridad.
+          </p>
+        </div>
+      </div>
+
+      <!-- Desplegable de los conceptos clave -->
+      <h3 class="sub-heading">Conceptos esenciales (haz clic para desplegar)</h3>
+      <div class="accordion-list">
+        <div
+          class="accordion-item"
+          *ngFor="let concepto of conceptosLinux"
+          [class.open]="conceptoAbierto === concepto.id">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="alternarConcepto(concepto.id)">
+            <div class="trigger-text">
+              <span class="trigger-title">{{ concepto.titulo }}</span>
+              <span class="trigger-summary">{{ concepto.resumen }}</span>
+            </div>
+            <span class="trigger-icon">{{ conceptoAbierto === concepto.id ? '−' : '+' }}</span>
+          </button>
+
+          <div class="accordion-body" *ngIf="conceptoAbierto === concepto.id">
+            <p>{{ concepto.detalle }}</p>
+            <div class="mini-code">
+              <code>{{ concepto.ejemplo }}</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Árbol interactivo de directorios / -->
+      <h3 class="sub-heading tree-heading">Estructura de directorios Root (/) — Haz clic en cada carpeta</h3>
+      <div class="tree-explorer">
+        <div class="tree-console">
+          <div class="console-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="console-title">jerarquia-linux — /</span>
+          </div>
+          <div class="tree-nodes">
+            <button
+              type="button"
+              *ngFor="let dir of arbolDirectorios"
+              class="tree-node"
+              [class.nivel-1]="dir.nivel === 1"
+              [class.nivel-2]="dir.nivel === 2"
+              [class.selected]="directorioSeleccionado.ruta === dir.ruta"
+              (click)="seleccionarDirectorio(dir)">
+              <span class="tree-branch" *ngIf="dir.nivel === 1">├──</span>
+              <span class="tree-branch" *ngIf="dir.nivel === 2">│&nbsp;&nbsp; └──</span>
+              <span class="tree-path">{{ dir.ruta }}</span>
+              <span class="tree-note">{{ dir.etiquetaCorta }}</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="tree-detail-card">
+          <span class="detail-badge">Directorio seleccionado</span>
+          <h4>{{ directorioSeleccionado.ruta }}</h4>
+          <p class="detail-subtitle">{{ directorioSeleccionado.etiquetaCorta }}</p>
+          <p class="detail-text">{{ directorioSeleccionado.descripcion }}</p>
+          <div class="security-tip">
+            <strong>Enfoque en Ciberseguridad:</strong>
+            <p>{{ directorioSeleccionado.usoSeguridad }}</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2: LABORATORIO EN VIRTUALBOX -->
+    <section class="cyber-module">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Módulo 02</span>
+          <h2>Laboratorio Kali Linux en VirtualBox</h2>
+          <p class="module-desc">
+            Pasos para levantar Kali en una máquina virtual, configurar su red de forma segura y abrir la consola inicial.
+          </p>
+        </div>
+      </div>
+
+      <div class="steps-tabs">
+        <button
+          type="button"
+          *ngFor="let paso of pasosVirtualBox"
+          class="step-tab"
+          [class.active]="pasoVbAbierto === paso.id"
+          (click)="alternarPasoVb(paso.id)">
+          <span class="step-num">{{ paso.numero }}</span>
+          <span>{{ paso.titulo }}</span>
+        </button>
+      </div>
+
+      <div class="step-panel" *ngFor="let paso of pasosVirtualBox" [hidden]="pasoVbAbierto !== paso.id">
+        <p class="step-summary">{{ paso.resumen }}</p>
+        <ul class="step-list">
+          <li *ngFor="let item of paso.pasos">{{ item }}</li>
+        </ul>
+        <div class="command-bar" *ngIf="paso.comando">
+          <code>$ {{ paso.comando }}</code>
+          <button
+            type="button"
+            class="copy-btn"
+            [class.copied]="comandoCopiado === paso.comando"
+            (click)="copiarComando(paso.comando)">
+            {{ comandoCopiado === paso.comando ? '¡Copiado!' : 'Copiar' }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3: COMANDOS BÁSICOS Y PUERTOS CRÍTICOS -->
+    <section class="cyber-module">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Módulo 03</span>
+          <h2>Comandos de Consola y Puertos Clave</h2>
+          <p class="module-desc">
+            Comandos frecuentes en terminal Linux y puertos/protocolos que se analizan en auditorías de red.
+          </p>
+        </div>
+        <div class="filter-tabs">
+          <button
+            type="button"
+            class="tab-btn"
+            [class.active]="categoriaComando === 'archivos'"
+            (click)="seleccionarCategoriaComando('archivos')">
+            Navegación y Archivos
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            [class.active]="categoriaComando === 'permisos'"
+            (click)="seleccionarCategoriaComando('permisos')">
+            Permisos y Sudo
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            [class.active]="categoriaComando === 'red'"
+            (click)="seleccionarCategoriaComando('red')">
+            Red y Procesos
+          </button>
+        </div>
+      </div>
+
+      <div class="commands-grid">
+        <div class="command-card" *ngFor="let cmd of comandosPorCategoria[categoriaComando]">
+          <div>
+            <code>{{ cmd.comando }}</code>
+            <p>{{ cmd.descripcion }}</p>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            [class.copied]="comandoCopiado === cmd.comando"
+            (click)="copiarComando(cmd.comando)">
+            {{ comandoCopiado === cmd.comando ? '¡Copiado!' : 'Copiar' }}
+          </button>
+        </div>
+      </div>
+
+      <h3 class="sub-heading ports-heading">Puertos y protocolos más auditados</h3>
+      <div class="ports-grid">
+        <div class="port-card" *ngFor="let item of puertosClave">
+          <div class="port-top">
+            <span class="port-number">Puerto {{ item.puerto }}</span>
+            <span class="port-proto">{{ item.protocolo }}</span>
+          </div>
+          <h4>{{ item.servicio }}</h4>
+          <p>{{ item.riesgoDefensa }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 4: SIMULADOR INTERACTIVO DE NMAP -->
+    <section class="cyber-module">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Módulo 04</span>
+          <h2>Reconocimiento con Nmap</h2>
+          <p class="module-desc">
+            <strong>Nmap</strong> (Network Mapper) permite descubrir equipos activos, puertos abiertos y servicios en redes autorizadas.
+          </p>
+        </div>
+      </div>
+
+      <div class="nmap-buttons">
+        <button
+          type="button"
+          *ngFor="let modo of modosNmap"
+          class="tab-btn"
+          [class.active]="nmapSeleccionado === modo.id"
+          (click)="seleccionarNmap(modo.id)">
+          {{ modo.etiqueta }}
+        </button>
+      </div>
+
+      <div class="nmap-console">
+        <div class="console-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="console-title">kali&#64;virtualbox — {{ nmapActivo.etiqueta }}</span>
+          <button
+            type="button"
+            class="copy-btn console-copy"
+            [class.copied]="comandoCopiado === nmapActivo.comando"
+            (click)="copiarComando(nmapActivo.comando)">
+            {{ comandoCopiado === nmapActivo.comando ? '¡Copiado!' : 'Copiar comando' }}
+          </button>
+        </div>
+        <div class="nmap-body">
+          <div class="nmap-cmd"><span class="prompt">kali&#64;kali:~$</span> {{ nmapActivo.comando }}</div>
+          <pre class="nmap-output">{{ nmapActivo.salida }}</pre>
+          <p class="nmap-explain">💡 {{ nmapActivo.explicacion }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 5: HACKING ÉTICO, INGENIERÍA SOCIAL Y PRIVACIDAD DE IP -->
+    <section class="cyber-module">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Módulo 05</span>
+          <h2>Hacking Ético, Ingeniería Social y Privacidad</h2>
+          <p class="module-desc">
+            Conceptos clave sobre metodología ética, amenazas al factor humano y protección de la identidad en red.
+          </p>
+        </div>
+      </div>
+
+      <div class="topics-grid">
+        <article
+          class="topic-card"
+          *ngFor="let tema of temasSeguridad"
+          (click)="abrirTemaModal(tema)">
+          <h3>{{ tema.titulo }}</h3>
+          <p class="topic-sub">{{ tema.subtitulo }}</p>
+          <p class="topic-resumen">{{ tema.resumen }}</p>
+          <span class="topic-action">Ver detalles →</span>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL PARA DETALLES DEL MÓDULO 5 -->
+  <div class="modal-backdrop" *ngIf="temaModal" (click)="cerrarTemaModal()">
+    <div class="modal-ventana" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-cerrar" (click)="cerrarTemaModal()" aria-label="Cerrar">✕</button>
+      <span class="module-tag">Conceptos de Seguridad</span>
+      <h3>{{ temaModal.titulo }}</h3>
+      <p class="modal-sub">{{ temaModal.subtitulo }}</p>
+      <ul class="modal-points">
+        <li *ngFor="let punto of temaModal.puntos">{{ punto }}</li>
+      </ul>
+      <div class="modal-footer">
+        <button type="button" class="tab-btn active" (click)="cerrarTemaModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,144 @@
+<div class="py-canvas">
+  <div class="py-wrapper">
+
+    <!-- Cabecera limpia y directa -->
+    <header class="py-intro">
+      <span class="py-eyebrow">Python · Pandas · NumPy</span>
+      <h1>De datos desordenados a información clara</h1>
+      <p>
+        Así preparo y limpio conjuntos de datos en Python antes de analizarlos: inspecciono valores vacíos,
+        obtengo métricas clave y elimino registros duplicados en segundos.
+      </p>
+    </header>
+
+    <!-- 3 conceptos base en formato píldora ligera -->
+    <div class="pillars-row">
+      <div class="pillar">
+        <span class="pillar-dot blue"></span>
+        <div>
+          <strong>Pandas (<code>pd</code>)</strong>
+          <span>Manipula tablas de datos de forma rápida.</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-dot yellow"></span>
+        <div>
+          <strong>NumPy (<code>np</code>)</strong>
+          <span>Motor matemático base detrás de Pandas.</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-dot green"></span>
+        <div>
+          <strong>DataFrame (<code>df</code>)</strong>
+          <span>La tabla estructurada lista para explorar.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Laboratorio visual interactivo -->
+    <section class="playground-shell">
+      <div class="playground-top">
+        <div class="steps-pills">
+          <button
+            type="button"
+            *ngFor="let paso of pasos"
+            class="step-pill"
+            [class.active]="pasoActual === paso.id"
+            (click)="seleccionarPaso(paso.id)">
+            {{ paso.etiqueta }}
+          </button>
+        </div>
+
+        <button type="button" class="code-toggle" (click)="verCodigo = !verCodigo">
+          {{ verCodigo ? 'Ocultar código' : 'Ver código Python' }}
+        </button>
+      </div>
+
+      <!-- Mensaje explicativo en lenguaje simple -->
+      <div class="insight-banner" [class.success]="pasoActual === 'limpia'">
+        <span class="insight-cmd">{{ comandoActual }}</span>
+        <p>{{ explicacionPaso }}</p>
+      </div>
+
+      <!-- Vista de métricas cuando se selecciona Estadísticas -->
+      <div class="kpi-strip" *ngIf="pasoActual === 'resumen'">
+        <div class="kpi-item">
+          <span>Registros válidos</span>
+          <strong>{{ estadisticasEdad.count }} de 6</strong>
+        </div>
+        <div class="kpi-item">
+          <span>Edad promedio</span>
+          <strong>{{ estadisticasEdad.mean }} años</strong>
+        </div>
+        <div class="kpi-item">
+          <span>Edad mínima</span>
+          <strong>{{ estadisticasEdad.min }} años</strong>
+        </div>
+        <div class="kpi-item">
+          <span>Edad máxima</span>
+          <strong>{{ estadisticasEdad.max }} años</strong>
+        </div>
+      </div>
+
+      <!-- Chips de nulos cuando se selecciona Detectar vacíos -->
+      <div class="null-chips" *ngIf="pasoActual === 'vacios'">
+        <span class="chip warn">nombres: <strong>1 vacío</strong></span>
+        <span class="chip warn">edad: <strong>1 vacío</strong></span>
+        <span class="chip ok">ciudad: <strong>0 vacíos</strong></span>
+      </div>
+
+      <!-- Tabla fluida e interactiva -->
+      <div class="table-area">
+        <div class="table-head">
+          <span>Registro</span>
+          <span>Ciudad</span>
+          <span>Edad</span>
+          <span>Estado</span>
+        </div>
+
+        <div
+          class="table-row"
+          *ngFor="let fila of filasVisibles"
+          [class.row-warn]="pasoActual === 'vacios' && (fila.nombres === null || fila.edad === null)"
+          [class.row-dup]="pasoActual === 'duplicados' && fila.duplicado">
+          <div class="person-cell">
+            <span class="avatar" [class.avatar-empty]="fila.nombres === null">{{ inicialNombre(fila.nombres) }}</span>
+            <div>
+              <strong [class.missing]="fila.nombres === null">{{ fila.nombres ?? 'Sin nombre (None)' }}</strong>
+              <small>Fila #{{ fila.indice }}</small>
+            </div>
+          </div>
+
+          <div class="city-cell">
+            <span class="city-pill">{{ fila.ciudad }}</span>
+          </div>
+
+          <div class="age-cell">
+            <span [class.missing]="fila.edad === null">{{ fila.edad !== null ? fila.edad + ' años' : 'Sin dato (NaN)' }}</span>
+          </div>
+
+          <div class="status-cell">
+            <span class="status-badge warn" *ngIf="fila.nombres === null || fila.edad === null">Dato vacío</span>
+            <span class="status-badge dup" *ngIf="pasoActual === 'duplicados' && fila.duplicado">Duplicado</span>
+            <span class="status-badge ok" *ngIf="fila.nombres !== null && fila.edad !== null && !(pasoActual === 'duplicados' && fila.duplicado)">
+              {{ pasoActual === 'limpia' ? 'Limpio' : 'Válido' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque de código desplegable opcional -->
+      <div class="code-drawer" *ngIf="verCodigo">
+        <div class="code-drawer-bar">
+          <span>Código Python equivalente</span>
+          <button type="button" class="copy-pill" (click)="copiarCodigo()">
+            {{ copiado ? '¡Copiado!' : 'Copiar' }}
+          </button>
+        </div>
+        <pre><code>{{ codigoActual }}</code></pre>
+      </div>
+    </section>
+
+  </div>
+</div>

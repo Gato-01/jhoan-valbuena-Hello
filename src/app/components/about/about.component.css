@@ -1,0 +1,478 @@
+.about-canvas {
+  min-height: 100vh;
+  background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.14), transparent 35%),
+              radial-gradient(circle at 12% 55%, rgba(16, 185, 129, 0.1), transparent 36%),
+              radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.1), transparent 35%),
+              #f8fafc;
+  color: #0f172a;
+  padding: 6.5rem 1.5rem 4rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.about-wrapper {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+/* Cabecera */
+.about-intro {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 0.5rem;
+}
+
+.about-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.about-pill.soft {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.about-intro h1 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.about-intro p {
+  margin: 0;
+  color: #475569;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+/* Filas escalonadas: Derecha -> Izquierda -> Derecha */
+.stagger-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.align-right {
+  justify-content: flex-end;
+}
+
+.align-left {
+  justify-content: flex-start;
+}
+
+.side-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  opacity: 0.7;
+  user-select: none;
+}
+
+.cue-num {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #cbd5e1;
+}
+
+.cue-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin-top: 0.35rem;
+}
+
+.story-card {
+  width: 100%;
+  max-width: 660px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 22px;
+  padding: 1.85rem 2rem;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.11);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.story-card h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #0f172a;
+}
+
+.mini-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.mini-tab {
+  border: none;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mini-tab:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.mini-tab.active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.story-body h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  color: #0284c7;
+}
+
+.story-body p,
+.contact-card p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.tools-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.tools-chips span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.contact-card h2 {
+  margin-bottom: 0.65rem;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.cta-primary,
+.cta-secondary {
+  text-decoration: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-primary {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+}
+
+.cta-secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.cta-secondary:hover {
+  transform: translateY(-2px);
+  background: #e2e8f0;
+}
+
+/* Pasatiempos */
+.hobbies-section {
+  margin-top: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+}
+
+.hobbies-head {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.hobbies-head h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.55rem;
+  color: #0f172a;
+}
+
+.hobbies-head p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.hobby-card {
+  border: 2px solid transparent;
+  background: #f8fafc;
+  border-radius: 18px;
+  padding: 1.25rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hobby-card:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.hobby-card.active {
+  background: #ffffff;
+  border-color: #0f172a;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+.hobby-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 0.8rem;
+}
+
+.hobby-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.08rem;
+  color: #0f172a;
+}
+
+.hobby-frase {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.hobby-spotlight {
+  background: #f8fafc;
+  border-left: 4px solid #0284c7;
+  border-radius: 0 14px 14px 0;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hobby-spotlight strong {
+  color: #0f172a;
+  font-size: 0.96rem;
+}
+
+.hobby-spotlight p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.hobby-cta {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0284c7;
+}
+
+.spotlight-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Modal / Cuadro desplegable Running */
+.running-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.running-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 780px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 2rem;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+
+.running-close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.running-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.running-box h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.55rem;
+  color: #0f172a;
+}
+
+.running-desc {
+  margin: 0 0 1.35rem;
+  color: #475569;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.running-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+
+.running-photo {
+  margin: 0;
+  background: #f8fafc;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.running-photo img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+}
+
+.running-photo figcaption {
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.running-photo strong {
+  color: #0f172a;
+  font-size: 0.94rem;
+}
+
+.running-photo span {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 820px) {
+  .about-canvas {
+    padding: 5.5rem 1rem 2.5rem;
+  }
+
+  .stagger-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .side-cue {
+    flex-direction: row;
+    gap: 0.65rem;
+    align-items: baseline;
+  }
+
+  .align-left .side-cue {
+    order: -1;
+  }
+
+  .cue-num {
+    font-size: 1.6rem;
+  }
+
+  .story-card,
+  .hobbies-section,
+  .running-box {
+    padding: 1.35rem;
+  }
+
+  .running-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .running-photo img {
+    height: 280px;
+  }
+}

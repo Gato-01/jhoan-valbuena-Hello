@@ -11,6 +11,7 @@ import { RedesComponent } from './components/redes/redes.component';
 import { BDComponent } from './components/bd/bd.component';
 import { AngularComponent } from './components/angular/angular.component';
 import { GitHubComponent } from './components/git-hub/git-hub.component';
+import { PythonComponent } from './components/python/python.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { GitHubComponent } from './components/git-hub/git-hub.component';
     RedesComponent,
     BDComponent,
     AngularComponent,
-    GitHubComponent
+    GitHubComponent,
+    PythonComponent
   ],
   imports: [
     BrowserModule,

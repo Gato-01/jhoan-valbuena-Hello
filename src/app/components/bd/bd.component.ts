@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-bd',
@@ -8,13 +8,17 @@ import { Component } from '@angular/core';
 })
 export class BDComponent {
   mostrarModalSql: boolean = false;
-  mostrarModalMongo: boolean = false;
-  mostrarImal: boolean = false;
-  mostrarImalMy: boolean = false;
   mostrarModalMysql: boolean = false;
-  mostrarImalMo: boolean = false;
   mostrarMo: boolean = false;
-  
+
+  cerrarModales(): void {
+    this.mostrarModalSql = false;
+    this.mostrarModalMysql = false;
+    this.mostrarMo = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.cerrarModales();
+  }
 }
-
-

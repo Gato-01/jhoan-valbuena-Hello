@@ -1,1 +1,165 @@
-<P> HOLA</P>
+<div class="about-canvas">
+  <div class="about-wrapper">
+
+    <header class="about-intro">
+      <span class="about-pill">Acerca de mí</span>
+      <h1>Más allá del código</h1>
+      <p>Quién soy, qué disfruto construir en tecnología y qué me mueve cuando apago el computador.</p>
+    </header>
+
+    <!-- SECCIÓN 1 (ARRIBA - LADO DERECHO) -->
+    <div class="stagger-row align-right">
+      <div class="side-cue">
+        <span class="cue-num">01</span>
+        <span class="cue-label">Quién soy</span>
+      </div>
+
+      <section class="story-card">
+        <div class="card-top">
+          <h2>Mi historia en breve</h2>
+          <div class="mini-tabs">
+            <button
+              type="button"
+              *ngFor="let etapa of etapas"
+              class="mini-tab"
+              [class.active]="etapaActiva === etapa.id"
+              (click)="etapaActiva = etapa.id">
+              {{ etapa.etiqueta }}
+            </button>
+          </div>
+        </div>
+
+        <div class="story-body">
+          <h3>{{ etapaSeleccionada.titulo }}</h3>
+          <p>{{ etapaSeleccionada.texto }}</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECCIÓN 2 (MITAD - LADO IZQUIERDO) -->
+    <div class="stagger-row align-left">
+      <section class="story-card">
+        <div class="card-top">
+          <h2>Qué me gusta hacer</h2>
+          <div class="mini-tabs">
+            <button
+              type="button"
+              *ngFor="let pasion of pasionesTech"
+              class="mini-tab"
+              [class.active]="pasionActiva === pasion.id"
+              (click)="pasionActiva = pasion.id">
+              {{ pasion.id === 'datos' ? 'Datos' : pasion.id === 'redes' ? 'Redes & Sec' : 'Desarrollo' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="story-body">
+          <h3>{{ pasionSeleccionada.titulo }}</h3>
+          <p>{{ pasionSeleccionada.resumen }}</p>
+          <div class="tools-chips">
+            <span *ngFor="let tool of pasionSeleccionada.herramientas">{{ tool }}</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="side-cue">
+        <span class="cue-num">02</span>
+        <span class="cue-label">En tecnología</span>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3 (ABAJO - LADO DERECHO) -->
+    <div class="stagger-row align-right">
+      <div class="side-cue">
+        <span class="cue-num">03</span>
+        <span class="cue-label">Contacto</span>
+      </div>
+
+      <section class="story-card contact-card">
+        <h2>Cómo trabajo y dónde encontrarme</h2>
+        <p>
+          Creo en el aprendizaje continuo, la claridad al comunicar soluciones y el trabajo en equipo.
+          Si buscas a alguien con ganas de aportar en desarrollo, datos o infraestructura, conversemos.
+        </p>
+
+        <div class="contact-actions">
+          <a
+            href="mailto:stevanvalbuena@gmail.com?subject=Contacto%20desde%20portafolio"
+            class="cta-primary">
+            Escribirme por correo
+          </a>
+          <a
+            href="https://github.com/Gato-01"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-secondary">
+            GitHub &#64;Gato-01
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- PASATIEMPOS: NO TODO ES SISTEMAS -->
+    <section class="hobbies-section">
+      <div class="hobbies-head">
+        <span class="about-pill soft">Pasatiempos</span>
+        <h2>No todo es sistemas</h2>
+        <p>Las actividades que me mantienen activo, enfocado y con buena energía fuera del código.</p>
+      </div>
+
+      <div class="hobbies-grid">
+        <button
+          type="button"
+          *ngFor="let hobby of pasatiempos"
+          class="hobby-card"
+          [class.active]="pasatiempoActivo === hobby.id"
+          (click)="seleccionarPasatiempo(hobby)">
+          <div class="hobby-icon" [style.background]="hobby.acento">
+            {{ hobby.nombre === 'Running' ? '🏃' : hobby.nombre === 'Bicicleta' ? '🚴' : '🎮' }}
+          </div>
+          <h3>{{ hobby.nombre }}</h3>
+          <span class="hobby-frase">{{ hobby.frase }}</span>
+          <span class="hobby-cta" *ngIf="hobby.ctaLabel" [style.color]="hobby.acento">{{ hobby.ctaLabel }}</span>
+        </button>
+      </div>
+
+      <div class="hobby-spotlight" [style.border-left-color]="pasatiempoSeleccionado.acento">
+        <div class="spotlight-row">
+          <div>
+            <strong>{{ pasatiempoSeleccionado.nombre }}:</strong>
+            <p>{{ pasatiempoSeleccionado.detalle }}</p>
+          </div>
+          <button
+            type="button"
+            class="mini-tab active"
+            *ngIf="pasatiempoSeleccionado.galeria as galeria"
+            (click)="galeriaAbierta = galeria">
+            Abrir galería
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CUADRO DESPLEGABLE / MODAL DE PASATIEMPO (RUNNING / BICICLETA) -->
+  <div class="running-modal" *ngIf="galeriaAbierta" (click)="cerrarGaleria()">
+    <div class="running-box" (click)="$event.stopPropagation()">
+      <button type="button" class="running-close" (click)="cerrarGaleria()" aria-label="Cerrar">✕</button>
+
+      <span class="about-pill">{{ galeriaAbierta.etiqueta }}</span>
+      <h3>{{ galeriaAbierta.titulo }}</h3>
+      <p class="running-desc">{{ galeriaAbierta.descripcion }}</p>
+
+      <div class="running-gallery">
+        <figure class="running-photo" *ngFor="let foto of galeriaAbierta.fotos">
+          <img [src]="foto.src" [alt]="foto.alt">
+          <figcaption>
+            <strong>{{ foto.titulo }}</strong>
+            <span>{{ foto.subtitulo }}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,74 +1,104 @@
 <div class="bases-datos-container">
-  <!-- Introducción -->
-<section class="introduccion-db">
-  <h2 class="TituloI">Bases de datos relacionales</h2>
-  
-  <p class="db-text"> 
-      A lo largo de mi carrera profesional, he trabajado profundamente con tecnologías como, <span class="db-highlight">SQL Server</span>, <span class="db-highlight">MySQL</span>,        <span class="db-highlight">modelos Entidad-Relación</span> y  
-      <span class="db-highlight">consultas avanzadas</span>, dominando tanto los fundamentos teóricos  
-      como las mejores prácticas de implementación. 
-    </p> 
-</section>
-
-<div class="bases-datos-container">
+  <!-- Introducción Bases Relacionales -->
+  <section class="introduccion-db">
+    <div class="intro-overlay">
+      <h2 class="TituloI">Bases de datos relacionales</h2>
+      <p class="db-text">
+        A lo largo de mi carrera profesional, he trabajado con tecnologías como
+        <span class="db-highlight">SQL Server</span>,
+        <span class="db-highlight">MySQL</span>,
+        <span class="db-highlight">modelos Entidad-Relación</span> y
+        <span class="db-highlight">consultas avanzadas</span>, dominando tanto los fundamentos teóricos
+        como las mejores prácticas de implementación.
+      </p>
+    </div>
+  </section>
 
   <!-- Sección SQL Server -->
   <section class="seccion sql-server">
     <div class="imagen">
       <img src="/Imagenes/images.jpg" alt="SQL Server">
     </div>
-    
+
     <div class="contenido">
       <h3>SQL Server Management Studio</h3>
-      <p>Microsoft SQL Server es un sistema de gestión de bases de datos relacionales robusto y escalable.</p>
-      <button class="btn-ver-detalles" (click)="mostrarModalSql = true">Ver detalles técnicos</button>
-      <button class="btn-ver-detalles" (click)="mostrarImal = true">Ver detalles técnicos</button>
+      <p>
+        Microsoft SQL Server es un sistema de gestión de bases de datos relacionales robusto y escalable,
+        ideal para entornos empresariales y consultas complejas.
+      </p>
+      <button type="button" class="btn-ver-detalles" (click)="mostrarModalSql = true">Ver detalles técnicos</button>
     </div>
   </section>
-  </div>
 
-  <div *ngIf="mostrarImal" class="modal-sql" (click)="mostrarImal = false">
-    <div class="modal-contenido" (click)="$event.stopPropagation()">
-      <button class="cerrar-modal" (click)="mostrarImal = false">&times;</button>
-  
-          <h3>SQL Server</h3>
-            
-
+  <!-- Sección MySQL Workbench -->
+  <section class="seccion mysql-workbench">
+    <div class="imagen">
+      <img src="/Imagenes/Mysql1.png" alt="MySQL Workbench">
     </div>
-  
 
-</div>
+    <div class="contenido">
+      <h3>MySQL Workbench</h3>
+      <p>
+        MySQL es un sistema de gestión de bases de datos relacional que utiliza el lenguaje SQL (Structured Query Language)
+        para almacenar, organizar y consultar información. Es rápido, fiable y muy usado en aplicaciones web.
+      </p>
+      <button type="button" class="btn-ver-detalles" (click)="mostrarModalMysql = true">Ver detalles técnicos</button>
+    </div>
+  </section>
 
+  <!-- Introducción Bases No Relacionales -->
+  <section class="introduccion-db2">
+    <div class="intro-overlay">
+      <h2 class="TituloI">Bases de datos No relacionales (NoSQL)</h2>
+      <p class="db-text">
+        He trabajado con bases no relacionales (NoSQL) como
+        <span class="db-highlight">MongoDB Compass</span> y
+        <span class="db-highlight">Mongo Shell</span>,
+        aplicando modelos orientados a documentos flexibles y escalables.
+      </p>
+    </div>
+  </section>
 
+  <!-- Sección MongoDB Compass -->
+  <section class="seccion mongo-db">
+    <div class="imagen">
+      <img src="https://images.icon-icons.com/2699/PNG/512/mongodb_logo_icon_170944.png" alt="MongoDB Compass">
+    </div>
 
-  <!-- Modal MySQL Server (HTML puro) -->
+    <div class="contenido">
+      <h3>MongoDB Compass</h3>
+      <p>
+        MongoDB es una base de datos NoSQL orientada a documentos de código abierto, con manejo de datos
+        flexible y escalable mediante formato BSON (<strong>Binary JSON</strong>).
+      </p>
+      <button type="button" class="btn-ver-detalles" (click)="mostrarMo = true">Ver detalles técnicos</button>
+    </div>
+  </section>
+
+  <!-- Modal SQL Server -->
   <div *ngIf="mostrarModalSql" class="modal-sql" (click)="mostrarModalSql = false">
     <div class="modal-contenido" (click)="$event.stopPropagation()">
-      <button class="cerrar-modal" (click)="mostrarModalSql = false">&times;</button>
-      
-      <h3>Experiencia con SQL SERVER</h3>
-      
-      <div class="modal-contenido">
+      <button type="button" class="cerrar-modal" (click)="mostrarModalSql = false" aria-label="Cerrar">&times;</button>
+
+      <h3>Experiencia con SQL Server</h3>
+
+      <div class="seccion-modal">
         <h4>Implementaciones clave:</h4>
         <ul>
-          <li>Creacion de tablas - relacion entre ellas</li>
+          <li>Creación de tablas y relaciones entre ellas</li>
           <li>C.R.U.D (CREATE, READ, UPDATE, DELETE)</li>
-          <li>Versiones: 2019</li>
+          <li>Versión trabajada: SQL Server 2019</li>
           <li>Optimización de consultas complejas</li>
           <li>Manejo de datos a gran escala</li>
         </ul>
       </div>
-      
+
       <div class="seccion-modal">
-        <h4>Ejemplo de Creacion y insercion de datos:</h4>
-        <p>En SQL los tipos de datos son como las “etiquetas” que le ponemos a cada columna para indicarle a la base de datos qué tipo de información puede guardar y cómo debe manejarla. Estos son algunos:</p>
-        <ul>
-          <li>Int/Integer</li>
-          <li>Bigint</li>
-          <li>Char</li>
-          <li>Varchar</li>
-          <li>DateTime</li>
-        </ul>
+        <h4>Ejemplo de creación e inserción de datos:</h4>
+        <p>
+          En SQL los tipos de datos definen qué información guarda cada columna (por ejemplo:
+          <code>INT</code>, <code>BIGINT</code>, <code>CHAR</code>, <code>VARCHAR</code>, <code>DATETIME</code>).
+        </p>
         <div class="codigo-sql">
           <pre><code>CREATE TABLE pedidos (
     id_pedido INT PRIMARY KEY IDENTITY(1,1),
@@ -76,114 +106,69 @@
     producto VARCHAR(100) NOT NULL,
     cantidad INT NOT NULL,
     fecha_pedido DATE DEFAULT GETDATE(),
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id) -- Asume que usuario tiene columna 'id'
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id)
 );
 
-INSERT INTO pedidos (id_usuario, producto, cantidad) 
-VALUES (2, 'Laptop', 1),  -- Asume que usuario con id=1 existe
+INSERT INTO pedidos (id_usuario, producto, cantidad)
+VALUES (2, 'Laptop', 1),
        (4, 'Teléfono', 2),
        (5, 'Tablet', 1);</code></pre>
         </div>
       </div>
-      
+
       <div class="seccion-modal">
-<h4>C.R.U.D:</h4>
-<p>
-CRUD <strong>(Create, Read, Update, Delete)</strong> son las operaciones fundamentales para el manejo de cualquier base de datos. 
-Permiten crear nuevos registros, leer o consultar información, actualizar datos existentes y eliminar registros. 
-Con estas acciones se cubre la gestión básica y esencial de los datos.
-</p>
+        <h4>C.R.U.D:</h4>
+        <p>
+          <strong>CRUD (Create, Read, Update, Delete)</strong> son las operaciones fundamentales para crear registros,
+          consultar información, actualizar datos existentes y eliminar registros.
+        </p>
         <div class="codigo-sql">
-          <pre><code>select * from pedidos;
-update pedidos set producto = 'relojSmart' where id_pedido = 4; 
-delete from pedidos where id_pedido=5; </code></pre>
+          <pre><code>SELECT * FROM pedidos;
+UPDATE pedidos SET producto = 'Reloj Smart' WHERE id_pedido = 4;
+DELETE FROM pedidos WHERE id_pedido = 5;</code></pre>
         </div>
-        <div class="seccion-modal">
-      <h4>INNER JOIN, LEFT JOIN y RIGHT JOIN:</h4>
-<p>
-Son tipos de combinaciones de tablas que permiten unir datos de dos o más tablas mediante una columna en común. 
-El <strong>INNER JOIN</strong> devuelve solo los registros que tienen coincidencia en ambas tablas.  
-El <strong>LEFT JOIN</strong> devuelve todos los registros de la tabla izquierda y solo las coincidencias de la tabla derecha.  
-El <strong>RIGHT JOIN</strong> hace lo opuesto: devuelve todos los registros de la tabla derecha y solo las coincidencias de la izquierda.  
-Estas uniones facilitan obtener información más completa y detallada en una consulta.
-</p>
-<p><strong>INNER JOIN</strong> </p>
-<p>Ejemplo de INNER JOIN: tengo tabla usuario y pedidos</p>
+      </div>
+
+      <div class="seccion-modal">
+        <h4>INNER JOIN, LEFT JOIN y RIGHT JOIN:</h4>
+        <p>
+          Permiten combinar datos de dos o más tablas mediante una columna en común.
+          <strong>INNER JOIN</strong> devuelve solo coincidencias en ambas tablas;
+          <strong>LEFT JOIN</strong> todos los registros de la tabla izquierda;
+          <strong>RIGHT JOIN</strong> todos los de la tabla derecha.
+        </p>
         <div class="codigo-sql">
-          <pre><code>select u.nombre, u.email, p.producto, p.cantidad, p.fecha_pedido
-	  from usuario u
-	  inner join pedidos p on u.id = p.id_usuario;  </code></pre>
-    
+          <pre><code>SELECT u.nombre, u.email, p.producto, p.cantidad, p.fecha_pedido
+FROM usuario u
+INNER JOIN pedidos p ON u.id = p.id_usuario;</code></pre>
         </div>
       </div>
     </div>
   </div>
 
-  
-
-</div>
-
-
-      
-
-
-
-
-  <!-- Sección SQL Server -->
-  <section class="seccion mysql-workbench">
-    <div class="imagen">
-      <img src="/Imagenes/Mysql1.png" alt="MySQL Workbench">
-      
-    </div>
-    
-    <div class="contenido">
-      <h3>MySQL Workbench</h3>
-      <p>MySQL es un sistema de gestión de bases de datos relacional que utiliza el lenguaje SQL (Structured Query Language) para almacenar, organizar y consultar información. 
-      Es rápido, fiable y muy usado en aplicaciones web y sistemas de todo tipo.</p>
-      <button class="btn-ver-detalles" (click)="mostrarModalMysql= true">Ver detalles técnicos</button>
-      <button class="btn-ver-detalles" (click)="mostrarImalMy = true">Ver detalles técnicos</button>
-    
-    </div>    
-  </section>
-
-  <div *ngIf="mostrarImalMy" class="modal-sql" (click)="mostrarImalMy = false">
-    <div class="modal-contenido" (click)="$event.stopPropagation()">
-      <button class="cerrar-modal" (click)="mostrarImalMy = false">&times;</button>
-  
-          <h3>Mysql</h3>
-            
-
-    </div>
-  
-
-</div>
-
+  <!-- Modal MySQL Workbench -->
   <div *ngIf="mostrarModalMysql" class="modal-sql" (click)="mostrarModalMysql = false">
     <div class="modal-contenido" (click)="$event.stopPropagation()">
-      <button class="cerrar-modal" (click)="mostrarModalMysql = false">&times;</button>
-      
-      <h3>Experiencia con MySQL-Workbench</h3>
-      
+      <button type="button" class="cerrar-modal" (click)="mostrarModalMysql = false" aria-label="Cerrar">&times;</button>
+
+      <h3>Experiencia con MySQL Workbench</h3>
+
       <div class="seccion-modal">
         <h4>Implementaciones clave:</h4>
         <ul>
-          <li>Creacion de tablas - relacion entre ellas</li>
+          <li>Creación de tablas y relaciones entre ellas</li>
           <li>C.R.U.D (CREATE, READ, UPDATE, DELETE)</li>
           <li>Optimización de consultas complejas</li>
           <li>Manejo de datos a gran escala</li>
         </ul>
       </div>
-      
+
       <div class="seccion-modal">
-        <h4>Ejemplo de Creacion y insercion de datos:</h4>
-        <p>En SQL los tipos de datos son como las “etiquetas” que le ponemos a cada columna para indicarle a la base de datos qué tipo de información puede guardar y cómo debe manejarla. Estos son algunos:</p>
-        <ul>
-          <li>Int/Integer</li>
-          <li>Bigint</li>
-          <li>Booleanos</li>
-          <li>Varchar</li>
-          <li>DateTime</li>
-        </ul>
+        <h4>Ejemplo de creación e inserción de datos:</h4>
+        <p>
+          Tipos de datos frecuentes: <code>INT</code>, <code>BIGINT</code>, <code>BOOLEAN</code>,
+          <code>VARCHAR</code>, <code>DATETIME</code>.
+        </p>
         <div class="codigo-sql">
           <pre><code>CREATE TABLE addresses (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -191,166 +176,81 @@ Estas uniones facilitan obtener información más completa y detallada en una co
     street VARCHAR(100),
     city VARCHAR(50),
     country VARCHAR(50),
-    FOREIGN KEY (user_id) REFERENCES users(ID)
+    FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
 INSERT INTO addresses (user_id, street, city, country) VALUES
 (1, 'Calle 123', 'Bogotá', 'Colombia'),
 (2, 'Av. Siempre Viva 742', 'Medellín', 'Colombia'),
-(3, 'Carrera 45 #12', 'Cali', 'Colombia'),
-(1, 'Calle Falsa 456', 'Bogotá', 'Colombia'); </code></pre>
+(3, 'Carrera 45 #12', 'Cali', 'Colombia');</code></pre>
         </div>
       </div>
-      
+
       <div class="seccion-modal">
-<h4>C.R.U.D:</h4>
-<p>
-CRUD <strong>(Create, Read, Update, Delete)</strong> son las operaciones fundamentales para el manejo de cualquier base de datos. 
-Permiten crear nuevos registros, leer o consultar información, actualizar datos existentes y eliminar registros. 
-Con estas acciones se cubre la gestión básica y esencial de los datos.
-</p>
+        <h4>C.R.U.D:</h4>
+        <p>
+          Operaciones esenciales para leer, actualizar y eliminar registros en las tablas.
+        </p>
         <div class="codigo-sql">
-          <pre><code>select * from addresses ; 
-update addresses set city='Cali' where id=1; 
-delete from addresses where id=4;  </code></pre>
+          <pre><code>SELECT * FROM addresses;
+UPDATE addresses SET city = 'Cali' WHERE id = 1;
+DELETE FROM addresses WHERE id = 3;</code></pre>
         </div>
-        <div class="seccion-modal">
-      <h4>INNER JOIN, LEFT JOIN y RIGHT JOIN:</h4>
-<p>
-Son tipos de combinaciones de tablas que permiten unir datos de dos o más tablas mediante una columna en común. 
-El <strong>INNER JOIN</strong> devuelve solo los registros que tienen coincidencia en ambas tablas.  
-El <strong>LEFT JOIN</strong> devuelve todos los registros de la tabla izquierda y solo las coincidencias de la tabla derecha.  
-El <strong>RIGHT JOIN</strong> hace lo opuesto: devuelve todos los registros de la tabla derecha y solo las coincidencias de la izquierda.  
-Estas uniones facilitan obtener información más completa y detallada en una consulta.
-</p>
-<p><strong>INNER JOIN</strong> </p>
-<p>Ejemplo de INNER JOIN</p>
+      </div>
+
+      <div class="seccion-modal">
+        <h4>INNER JOIN:</h4>
+        <p>Ejemplo uniendo las tablas <code>users</code> y <code>addresses</code>:</p>
         <div class="codigo-sql">
           <pre><code>SELECT u.email, a.street, a.city
 FROM users u
-INNER JOIN addresses a ON u.id = a.user_id; </code></pre>
-    
+INNER JOIN addresses a ON u.id = a.user_id;</code></pre>
         </div>
       </div>
     </div>
   </div>
- </div>
-<section class="introduccion-db2">
-  <h2 class="TituloI">Bases de datos No relacionales (No SQL)</h2>
-  
-  <p class="db-text"> 
-    He trabajado con bases no relacionales, Nosql como lo es, <span class="db-highlight">MONGO DB COMPASS</span>, <span class="db-highlight">SHELL MONGO</span>,     <span class="db-highlight">modelos Entidad-Relación</span> y  
-    dominando tanto los fundamentos teóricos como las mejores prácticas de implementación. 
-    </p> 
-</section>
 
-<section class="seccion sql-server">
-    <div class="imagen">
-      <img src="//images.icon-icons.com/2699/PNG/512/mongodb_logo_icon_170944.png">
-    </div>
-    
-    <div class="contenido">
-      <h3>Mongo COMPASS</h3>
-      <p>Mongo es una base de datos de tipos NoSql. Base de datos de documentos de codigo abierto. Manejo de datos flexiblesy escalables. Se basa en documentos en formato BSON <strong>(Binario JSON).</strong></p>
-      <button class="btn-ver-detalles" (click)="mostrarMo = true">Ver detalles técnicos</button>
-      <button class="btn-ver-detalles" (click)=" mostrarImalMo = true">Fotos</button>
-      </div>
-    </section>
-  
-    <div *ngIf="mostrarImalMo" class="modal-sql" (click)="mostrarImalMo = false">
-      <div class="modal-contenido" (click)="$event.stopPropagation()">
-        <button class="cerrar-modal" (click)="mostrarMo = false">&times;</button>
-      <h3>Mongo</h3>
-    </div>
+  <!-- Modal MongoDB Compass -->
+  <div *ngIf="mostrarMo" class="modal-sql" (click)="mostrarMo = false">
+    <div class="modal-contenido" (click)="$event.stopPropagation()">
+      <button type="button" class="cerrar-modal" (click)="mostrarMo = false" aria-label="Cerrar">&times;</button>
 
-</div>
+      <h3>Experiencia con MongoDB Compass</h3>
+      <p>
+        MongoDB es una base de datos NoSQL que, en lugar de tablas y filas tradicionales, utiliza un modelo
+        orientado a <strong>documentos JSON/BSON flexibles y escalables</strong>.
+      </p>
 
-
-    <!-- Modal corregido -->
-<div *ngIf="mostrarMo" class="modal-sql" (click)="mostrarMo = false">
-  <div class="modal-contenido" (click)="$event.stopPropagation()">
-    <button class="cerrar-modal" (click)="mostrarModalMongo = false">&times;</button>
-    <h3>Mongo Compass</h3>
-        <p>Mongo DB es una base de datos No-SQL, lo que significa que no utiliza la estructura relacional tradicional basada en tablas de bases de datos como Mysql, PosgresSql, en lugar, utiliza un modelo orientado a docuemntos<strong>, flexibles y potente.</strong> </p>
-        <div class="seccion-modal">
+      <div class="seccion-modal">
         <h4>Implementaciones clave:</h4>
         <ul>
-          <li>Documentos</li>
-          <li>C.R.U.D (CREATE, READ, UPDATE, DELETE)</li>
-          <li>Escalabilidad horizontal</li>
-          <li>Colección</li>
-          <li>JSON-BSON</li>
-          <li>Tipos de datos</li>
+          <li>Colecciones y documentos en formato JSON / BSON</li>
+          <li>Operaciones C.R.U.D en Mongo Shell y Compass</li>
+          <li>Consultas con filtros y proyecciones</li>
+          <li>Escalabilidad horizontal y flexibilidad de esquema</li>
         </ul>
       </div>
-      
-      <div class="seccion-modal">
-        <h4>Creacion de bases de datos:</h4>
-        <img src="assets.Mong1.png" alt="Logo">
-        <p>En SQL los tipos de datos son como las “etiquetas” que le ponemos a cada columna para indicarle a la base de datos qué tipo de información puede guardar y cómo debe manejarla. Estos son algunos:</p>
-        <ul>
-          <li>Int/Integer</li>
-          <li>Bigint</li>
-          <li>Booleanos</li>
-          <li>Varchar</li>
-          <li>DateTime</li>
-        </ul>
-        <div class="codigo-sql">
-          <pre><code>CREATE TABLE addresses (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    user_id INT,
-    street VARCHAR(100),
-    city VARCHAR(50),
-    country VARCHAR(50),
-    FOREIGN KEY (user_id) REFERENCES users(ID)
-);
 
-INSERT INTO addresses (user_id, street, city, country) VALUES
-(1, 'Calle 123', 'Bogotá', 'Colombia'),
-(2, 'Av. Siempre Viva 742', 'Medellín', 'Colombia'),
-(3, 'Carrera 45 #12', 'Cali', 'Colombia'),
-(1, 'Calle Falsa 456', 'Bogotá', 'Colombia'); </code></pre>
+      <div class="seccion-modal">
+        <h4>Ejemplo de inserción de documentos (BSON / JSON):</h4>
+        <div class="codigo-sql">
+          <pre><code>db.usuarios.insertOne(&#123;
+  nombre: "Stevan",
+  rol: "Ingeniero de Sistemas",
+  habilidades: ["Python", "SQL", "MongoDB"],
+  activo: true
+&#125;);</code></pre>
         </div>
       </div>
-      
+
       <div class="seccion-modal">
-<h4>C.R.U.D:</h4>
-<p>
-CRUD <strong>(Create, Read, Update, Delete)</strong> son las operaciones fundamentales para el manejo de cualquier base de datos. 
-Permiten crear nuevos registros, leer o consultar información, actualizar datos existentes y eliminar registros. 
-Con estas acciones se cubre la gestión básica y esencial de los datos.
-</p>
+        <h4>C.R.U.D en MongoDB:</h4>
         <div class="codigo-sql">
-          <pre><code>select * from addresses ; 
-update addresses set city='Cali' where id=1; 
-delete from addresses where id=4;  </code></pre>
-        </div>
-        <div class="seccion-modal">
-      <h4>INNER JOIN, LEFT JOIN y RIGHT JOIN:</h4>
-<p>
-Son tipos de combinaciones de tablas que permiten unir datos de dos o más tablas mediante una columna en común. 
-El <strong>INNER JOIN</strong> devuelve solo los registros que tienen coincidencia en ambas tablas.  
-El <strong>LEFT JOIN</strong> devuelve todos los registros de la tabla izquierda y solo las coincidencias de la tabla derecha.  
-El <strong>RIGHT JOIN</strong> hace lo opuesto: devuelve todos los registros de la tabla derecha y solo las coincidencias de la izquierda.  
-Estas uniones facilitan obtener información más completa y detallada en una consulta.
-</p>
-<p><strong>INNER JOIN</strong> </p>
-<p>Ejemplo de INNER JOIN</p>
-        <div class="codigo-sql">
-          <pre><code>SELECT u.email, a.street, a.city
-FROM users u
-INNER JOIN addresses a ON u.id = a.user_id; </code></pre>
-    
+          <pre><code>db.usuarios.find(&#123; activo: true &#125;);
+db.usuarios.updateOne(&#123; nombre: "Stevan" &#125;, &#123; $set: &#123; activo: false &#125; &#125;);
+db.usuarios.deleteOne(&#123; nombre: "Stevan" &#125;);</code></pre>
         </div>
       </div>
     </div>
   </div>
 </div>
-  
-  </div>
-
-
-
-
-
-

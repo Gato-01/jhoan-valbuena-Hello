@@ -314,3 +314,254 @@
     animation: none;
   }
 }
+
+/* Botón Hoja de Vida en tarjeta de presentación */
+.btn-cv {
+  margin-top: 1.25rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-cv:hover {
+  background: #38bdf8;
+  color: #071321;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+}
+
+/* Modal Hoja de Vida */
+.cv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(3, 12, 25, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.cv-card {
+  width: 100%;
+  max-width: 960px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #0a192c;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  padding: 2rem;
+  color: #e2e8f0;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  font-family: 'Open Sans', sans-serif;
+}
+
+.cv-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.cv-close:hover {
+  background: #38bdf8;
+  color: #071321;
+}
+
+.cv-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  margin-bottom: 1.25rem;
+}
+
+.cv-header h2 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.cv-role {
+  margin: 0.25rem 0 0;
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.cv-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  padding-right: 2.5rem;
+}
+
+.cv-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 1.5rem;
+}
+
+.cv-block {
+  margin-bottom: 1.2rem;
+}
+
+.cv-block h3 {
+  margin: 0 0 0.55rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.18);
+  padding-bottom: 0.25rem;
+}
+
+.cv-block p,
+.cv-list {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.cv-entry {
+  margin-bottom: 0.85rem;
+}
+
+.cv-entry strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.cv-entry > span {
+  display: block;
+  font-size: 0.8rem;
+  color: #38bdf8;
+  margin-bottom: 0.35rem;
+}
+
+.cv-list {
+  padding-left: 1.15rem;
+}
+
+.cv-list li {
+  margin-bottom: 0.25rem;
+}
+
+.cv-tags-title {
+  margin: 0.45rem 0 0.3rem !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.82rem !important;
+}
+
+.cv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cv-tags span {
+  font-size: 0.76rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #e0f2fe;
+}
+
+.cv-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.btn-cv-action,
+.btn-cv-sec {
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cv-action {
+  background: #38bdf8;
+  color: #071321;
+  border: none;
+}
+
+.btn-cv-sec {
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+@media (max-width: 768px) {
+  .cv-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-card {
+    padding: 1.25rem;
+  }
+}
+
+@media print {
+  .hero-section,
+  .cv-close,
+  .cv-actions {
+    display: none !important;
+  }
+
+  .cv-modal {
+    position: static;
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .cv-card {
+    max-height: none;
+    box-shadow: none;
+    border: none;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .cv-header h2,
+  .cv-entry strong,
+  .cv-block h3 {
+    color: #000000;
+  }
+
+  .cv-block p,
+  .cv-list,
+  .cv-contact {
+    color: #1f2937;
+  }
+}

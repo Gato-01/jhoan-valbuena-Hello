@@ -1,12 +1,11 @@
 <!-- home.component.html -->
- <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
- 
- <div class="hero-section">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+
+<div class="hero-section">
   <video class="video-fondo" autoplay muted loop playsinline>
     <source src="/videos/video-h264.mp4" type="video/mp4">
-    </video> 
-    Tu navegador no soporta la etiqueta de video.
-
+  </video>
+  Tu navegador no soporta la etiqueta de video.
 
   <div class="hero-content">
     <h1>El Mundo</h1>
@@ -17,30 +16,160 @@
     <p>Ciberseguridad</p>
   </div>
 
+  <div class="presentacion">
+    <span class="pequeno">Hola, soy</span>
 
-<div class="presentacion">
+    <h1 class="nombre">
+      Jhoan Stevan
+      <span>Valbuena Salamanca</span>
+    </h1>
 
-  <span class="pequeno">Hola, soy</span>
+    <h2 class="profesion">
+      Ingeniero de Sistemas
+    </h2>
 
-  <h1 class="nombre">
-    Jhoan Stevan
-    <span>Valbuena Salamanca</span>
-  </h1>
+    <p class="descripcion">
+      Desarrollador web, apasionado por la tecnología,
+      las bases de datos, las redes y la ciberseguridad.
+    </p>
 
-  <h2 class="profesion">
-    Ingeniero de Sistemas
-  </h2>
+    <p class="bienvenida">
+      Este es mi espacio de presentación, donde reúno
+      mis conocimientos, proyectos y experiencia.
+    </p>
 
-  <p class="descripcion">
-    Desarrollador web, apasionado por la tecnología,
-    las bases de datos, las redes y la ciberseguridad.
-  </p>
+    <span class="saludo">¡Bienvenidos!</span>
 
-  <p class="bienvenida">
-    Este es mi espacio de presentación, donde reúno
-    mis conocimientos, proyectos y experiencia.
-  </p>
+    <button type="button" class="btn-cv" (click)="abrirHojaVida()">
+      Ver Hoja de Vida
+    </button>
+  </div>
+</div>
 
-  <span class="saludo">¡Bienvenidos!</span>
+<!-- Modal Hoja de Vida -->
+<div class="cv-modal" *ngIf="mostrarHojaVida" (click)="cerrarHojaVida()">
+  <div class="cv-card" (click)="$event.stopPropagation()">
+    <button type="button" class="cv-close" (click)="cerrarHojaVida()" aria-label="Cerrar">✕</button>
 
+    <header class="cv-header">
+      <div>
+        <h2>Jhoan Stevan Valbuena Salamanca</h2>
+        <p class="cv-role">Ingeniero de Sistemas</p>
+      </div>
+      <div class="cv-contact">
+        <span>stevanvalbuena&#64;gmail.com</span>
+        <span>3104284248</span>
+        <span>Calle 6 bis #90 a 49</span>
+      </div>
+    </header>
+
+    <section class="cv-block">
+      <h3>Sobre mí</h3>
+      <p>
+        Ingeniero de Sistemas con experiencia en desarrollo de software, análisis de datos y soluciones de inteligencia de
+        negocios. He participado en proyectos empresariales desarrollando dashboards interactivos con Python, Dash y Plotly,
+        realizando consultas y optimización de bases de datos MySQL, automatizando procesos y desplegando aplicaciones en
+        entornos Linux. Cuento con conocimientos en SQL, Python y desarrollo de aplicaciones, orientados a transformar
+        necesidades empresariales en soluciones tecnológicas eficientes y basadas en datos.
+      </p>
+    </section>
+
+    <div class="cv-columns">
+      <div class="cv-col">
+        <section class="cv-block">
+          <h3>Educación</h3>
+          <div class="cv-entry">
+            <strong>Ingeniero de Sistemas</strong>
+            <span>Corporación Universitaria Minuto de Dios (UNIMINUTO) · Graduado: Noviembre 2026</span>
+          </div>
+          <div class="cv-entry">
+            <strong>Tecnólogo en Informática</strong>
+            <span>Corporación Universitaria Minuto de Dios (UNIMINUTO) · Graduado: Diciembre 2024</span>
+          </div>
+        </section>
+
+        <section class="cv-block">
+          <h3>Tecnología</h3>
+          <p class="cv-tags-title">Lenguajes</p>
+          <div class="cv-tags">
+            <span>Python</span><span>SQL</span><span>Java</span><span>JavaScript</span><span>HTML</span><span>CSS</span>
+          </div>
+          <p class="cv-tags-title">Bases de datos</p>
+          <div class="cv-tags">
+            <span>SQL Server</span><span>MySQL</span><span>SQLite</span>
+          </div>
+          <p class="cv-tags-title">Herramientas</p>
+          <div class="cv-tags">
+            <span>Git</span><span>GitHub</span><span>Docker</span><span>Linux</span><span>VS Code</span><span>MS Office</span>
+          </div>
+        </section>
+
+        <section class="cv-block">
+          <h3>Certificaciones</h3>
+          <ul class="cv-list">
+            <li>Git y GitHub – Alura</li>
+            <li>HTML y CSS – Alura</li>
+            <li>TypeScript – Alura</li>
+            <li>Construcción de Bases de Datos – SENA</li>
+            <li>Arquitectura de Computadores – SENA</li>
+            <li>Soporte Técnico – SENA</li>
+          </ul>
+        </section>
+
+        <section class="cv-block">
+          <h3>Idiomas</h3>
+          <ul class="cv-list">
+            <li>Español: Nativo</li>
+            <li>Inglés: Intermedio (B1 – MCER)</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="cv-col">
+        <section class="cv-block">
+          <h3>Experiencia Laboral</h3>
+          <div class="cv-entry">
+            <strong>Compensar · Practicante Ingeniería de Sistemas</strong>
+            <span>Octubre 2025 – Abril 2026</span>
+            <ul class="cv-list">
+              <li>Desarrollo de una aplicación analítica para Gestión Integral de Activos (GIA).</li>
+              <li>Construcción de dashboards interactivos con Dash (Plotly).</li>
+              <li>Procesamiento y transformación de grandes volúmenes de datos mediante Pandas.</li>
+              <li>Desarrollo de indicadores de gestión (KPIs).</li>
+              <li>Implementación de simulaciones para apoyar decisiones de renovación de activos.</li>
+              <li>Despliegue de aplicaciones en Ubuntu Server utilizando Gunicorn.</li>
+              <li>Administración de entornos virtuales y control de versiones con Git.</li>
+            </ul>
+          </div>
+
+          <div class="cv-entry">
+            <strong>Claro · Practicante Tecnología</strong>
+            <span>Febrero 2022 – Agosto 2022</span>
+            <ul class="cv-list">
+              <li>Asignación y seguimiento de casos técnicos.</li>
+              <li>Soporte sobre infraestructura y firewall corporativo.</li>
+              <li>Atención de incidentes y apoyo al equipo técnico.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-block">
+          <h3>Proyectos Académicos</h3>
+          <div class="cv-entry">
+            <strong>Sistema Predictor de Diabetes (SIPRED-DIA)</strong>
+            <span>Universidad Minuto de Dios</span>
+            <p>
+              Desarrollo de una aplicación web para la predicción del riesgo de diabetes mediante aprendizaje automático con
+              Python y Django, implementando un modelo Random Forest para la estimación del riesgo.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="cv-actions">
+      <button type="button" class="btn-cv-action" (click)="imprimirHojaVida()">Imprimir / Guardar PDF</button>
+      <button type="button" class="btn-cv-sec" (click)="cerrarHojaVida()">Cerrar</button>
+    </div>
+  </div>
 </div>

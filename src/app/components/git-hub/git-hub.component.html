@@ -1,1 +1,304 @@
-<p>git-hub works!</p>
+<div class="github-page">
+  <div class="github-container">
+
+    <!-- 1. TARJETA DE PERFIL ESTILO GITHUB -->
+    <header class="profile-card">
+      <div class="profile-left">
+        <div class="avatar-wrapper">
+          <img
+            *ngIf="avatarUrl; else avatarPlaceholder"
+            [src]="avatarUrl"
+            [alt]="usuarioGithub"
+            class="avatar-img" />
+          <ng-template #avatarPlaceholder>
+            <div class="avatar-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="github-mark">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="profile-info">
+          <div class="profile-title-row">
+            <h1>Jhoan Stevan Valbuena</h1>
+            <span class="user-handle">&#64;{{ usuarioGithub }}</span>
+            <span class="status-pill" [class.live]="datosEnVivo">
+              {{ datosEnVivo ? 'GitHub API en vivo' : 'Modo portafolio' }}
+            </span>
+          </div>
+          <p class="profile-bio">
+            Ingeniero de Sistemas · Control de versiones con Git &amp; GitHub, desarrollo web en Angular, Python, bases de datos y redes.
+          </p>
+          <div class="profile-stats">
+            <span><strong>{{ reposPublicosCount }}</strong> repositorios públicos</span>
+            <span><strong>{{ seguidoresCount }}</strong> seguidores</span>
+            <span><strong>Rama principal:</strong> <code>main</code></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <a [href]="urlPerfil" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Ver perfil en GitHub
+        </a>
+        <a
+          href="https://github.com/Gato-01/Mi-Protafolio"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary">
+          Código de este portafolio
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. REPOSITORIOS CON FILTROS Y MODAL -->
+    <section class="panel-section">
+      <div class="section-header">
+        <div>
+          <h2>Repositorios y Proyectos</h2>
+          <p class="section-desc">Filtra por lenguaje o haz clic en cualquier tarjeta para ver los detalles del proyecto.</p>
+        </div>
+        <div class="filter-pills">
+          <button
+            type="button"
+            *ngFor="let filtro of filtrosDisponibles"
+            class="pill-btn"
+            [class.active]="filtroActivo === filtro"
+            (click)="seleccionarFiltro(filtro)">
+            {{ filtro }}
+          </button>
+        </div>
+      </div>
+
+      <div class="repos-grid">
+        <article
+          class="repo-card"
+          *ngFor="let repo of reposFiltrados"
+          (click)="abrirModalRepo(repo)">
+          <div class="repo-top">
+            <h3 class="repo-name">{{ repo.nombre }}</h3>
+            <span class="repo-visibility">{{ repo.destacado ? 'Destacado' : 'Public' }}</span>
+          </div>
+
+          <p class="repo-desc">{{ repo.descripcion }}</p>
+
+          <div class="repo-topics">
+            <span class="topic-tag" *ngFor="let tema of repo.temas.slice(0, 3)">{{ tema }}</span>
+          </div>
+
+          <div class="repo-meta">
+            <span class="lang-item">
+              <span class="lang-dot" [style.background-color]="repo.colorLenguaje"></span>
+              {{ repo.lenguaje }}
+            </span>
+            <span>★ {{ repo.estrellas }}</span>
+            <span>⑂ {{ repo.forks }}</span>
+            <span class="repo-updated">{{ repo.actualizado }}</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. SIMULADOR INTERACTIVO DE FLUJO GIT Y TERMINAL -->
+    <section class="panel-section">
+      <div class="section-header">
+        <div>
+          <h2>Simulador Interactivo de Flujo Git</h2>
+          <p class="section-desc">
+            Prueba cómo viaja un cambio desde tu computadora hasta GitHub ejecutando los comandos en orden.
+          </p>
+        </div>
+        <span class="branch-badge">Rama actual: <code>{{ ramaActual }}</code></span>
+      </div>
+
+      <div class="zones-grid">
+        <div class="zone-box" [class.active-zone]="zonaActual === 'working'">
+          <span class="zone-step">1</span>
+          <h4>Working Directory</h4>
+          <p>Archivos modificados localmente.</p>
+          <div class="file-chip" *ngIf="zonaActual === 'working'">git-hub.component.html</div>
+        </div>
+
+        <div class="zone-box" [class.active-zone]="zonaActual === 'staging'">
+          <span class="zone-step">2</span>
+          <h4>Staging Area</h4>
+          <p>Cambios preparados con <code>git add</code>.</p>
+          <div class="file-chip staged" *ngIf="zonaActual === 'staging'">git-hub.component.html</div>
+        </div>
+
+        <div class="zone-box" [class.active-zone]="zonaActual === 'local'">
+          <span class="zone-step">3</span>
+          <h4>Repositorio Local</h4>
+          <p>Snapshots guardados ({{ commitsLocales }} por subir).</p>
+          <div class="file-chip committed" *ngIf="zonaActual === 'local'">Commit listo ({{ commitsLocales }})</div>
+        </div>
+
+        <div class="zone-box" [class.active-zone]="zonaActual === 'remoto'">
+          <span class="zone-step">4</span>
+          <h4>GitHub (Remoto)</h4>
+          <p>Código respaldado en la nube ({{ commitsRemotos }} subidos).</p>
+          <div class="file-chip pushed" *ngIf="zonaActual === 'remoto'">Sincronizado en origin</div>
+        </div>
+      </div>
+
+      <div class="simulator-actions">
+        <button type="button" class="cmd-btn" (click)="ejecutarComandoSimulador('status')">git status</button>
+        <button type="button" class="cmd-btn" (click)="ejecutarComandoSimulador('add')">git add .</button>
+        <button type="button" class="cmd-btn" (click)="ejecutarComandoSimulador('commit')">git commit</button>
+        <button type="button" class="cmd-btn" (click)="ejecutarComandoSimulador('branch')">cambiar rama</button>
+        <button type="button" class="cmd-btn cmd-push" (click)="ejecutarComandoSimulador('push')">git push</button>
+        <button type="button" class="cmd-btn cmd-reset" (click)="ejecutarComandoSimulador('reset')">Reiniciar</button>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">bash — ~/Mi-Protafolio ({{ ramaActual }})</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-entry" *ngFor="let item of historialTerminal">
+            <div class="terminal-cmd"><span class="prompt">$</span> {{ item.comando }}</div>
+            <pre class="terminal-out">{{ item.salida }}</pre>
+            <div class="terminal-tip">💡 {{ item.explicacion }}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VISUALIZADOR DE RAMAS (GIT FLOW) -->
+    <section class="panel-section">
+      <div class="section-header">
+        <div>
+          <h2>Visualizador de Ramas y Pull Request</h2>
+          <p class="section-desc">Simula cómo se trabaja una nueva funcionalidad sin afectar la rama estable <code>main</code>.</p>
+        </div>
+        <div class="branch-controls">
+          <button type="button" class="pill-btn" (click)="agregarCommitMain()">+ Commit en main</button>
+          <button type="button" class="pill-btn" (click)="crearOAvanzarFeature()">+ Rama / Commit feature</button>
+          <button
+            type="button"
+            class="pill-btn merge-btn"
+            [disabled]="!featureCreada || featureMergeada"
+            (click)="hacerMergeFeature()">
+            Hacer Merge (PR)
+          </button>
+          <button type="button" class="pill-btn" (click)="reiniciarRamas()">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="branch-diagram">
+        <div class="branch-track">
+          <span class="track-label main-label">main</span>
+          <div class="nodes-row">
+            <span
+              class="commit-node main-node"
+              [class.merge-node]="nodo === 'merge'"
+              *ngFor="let nodo of commitsMain">
+              {{ nodo }}
+            </span>
+          </div>
+        </div>
+
+        <div class="branch-track" *ngIf="featureCreada">
+          <span class="track-label feature-label">feature/ui</span>
+          <div class="nodes-row feature-offset">
+            <span class="commit-node feature-node" *ngFor="let nodo of commitsFeature">{{ nodo }}</span>
+            <span class="merge-badge" *ngIf="featureMergeada">✓ Fusionada en main</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CHEAT SHEET DE COMANDOS CON BOTÓN COPIAR -->
+    <section class="panel-section">
+      <div class="section-header">
+        <div>
+          <h2>Guía Rápida de Comandos</h2>
+          <p class="section-desc">Comandos esenciales de Git listos para copiar y usar en tu terminal.</p>
+        </div>
+        <div class="filter-pills">
+          <button
+            type="button"
+            class="pill-btn"
+            [class.active]="categoriaActiva === 'inicio'"
+            (click)="seleccionarCategoria('inicio')">
+            Inicio
+          </button>
+          <button
+            type="button"
+            class="pill-btn"
+            [class.active]="categoriaActiva === 'ramas'"
+            (click)="seleccionarCategoria('ramas')">
+            Ramas
+          </button>
+          <button
+            type="button"
+            class="pill-btn"
+            [class.active]="categoriaActiva === 'remotos'"
+            (click)="seleccionarCategoria('remotos')">
+            Remotos
+          </button>
+          <button
+            type="button"
+            class="pill-btn"
+            [class.active]="categoriaActiva === 'deshacer'"
+            (click)="seleccionarCategoria('deshacer')">
+            Deshacer
+          </button>
+        </div>
+      </div>
+
+      <div class="commands-list">
+        <div class="command-item" *ngFor="let item of comandosPorCategoria[categoriaActiva]">
+          <div class="command-text">
+            <code>{{ item.comando }}</code>
+            <p>{{ item.descripcion }}</p>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            [class.copied]="comandoCopiado === item.comando"
+            (click)="copiarComando(item.comando)">
+            {{ comandoCopiado === item.comando ? '¡Copiado!' : 'Copiar' }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL DE DETALLE DEL REPOSITORIO -->
+  <div class="modal-backdrop" *ngIf="repoSeleccionado" (click)="cerrarModalRepo()">
+    <div class="modal-ventana" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-cerrar" (click)="cerrarModalRepo()" aria-label="Cerrar">✕</button>
+
+      <span class="topic-tag">{{ repoSeleccionado.lenguaje }}</span>
+      <h3>{{ repoSeleccionado.nombre }}</h3>
+      <p class="modal-desc">{{ repoSeleccionado.descripcion }}</p>
+
+      <div class="repo-topics">
+        <span class="topic-tag" *ngFor="let tema of repoSeleccionado.temas">{{ tema }}</span>
+      </div>
+
+      <div class="modal-stats">
+        <span>★ {{ repoSeleccionado.estrellas }} estrellas</span>
+        <span>⑂ {{ repoSeleccionado.forks }} forks</span>
+        <span>Actualizado: {{ repoSeleccionado.actualizado }}</span>
+      </div>
+
+      <div class="modal-footer">
+        <a
+          [href]="repoSeleccionado.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary">
+          Abrir en GitHub
+        </a>
+        <button type="button" class="btn-secondary" (click)="cerrarModalRepo()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

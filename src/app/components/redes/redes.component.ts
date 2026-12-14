@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-redes',
@@ -8,4 +8,17 @@ import { Component } from '@angular/core';
 })
 export class RedesComponent {
   protocoloAbierto: string | null = null;
+
+  abrirProtocolo(protocolo: string): void {
+    this.protocoloAbierto = this.protocoloAbierto === protocolo ? null : protocolo;
+  }
+
+  cerrarProtocolo(): void {
+    this.protocoloAbierto = null;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.cerrarProtocolo();
+  }
 }

@@ -1,64 +1,147 @@
 <div class="redes-container">
   <section class="redes modulos">
-  <h2>Redes</h2>
-  <p>Contenido de las redes</p>
-  <p>Que es una red de conexion a internet</p>
-  <p>Una red de conexion a internet es el conjunto de dispositvos, medios (cable, fibra, wifi)
-      y reglas que permiten la comunicacion entre dispositivos a traves de internet. Es decir "infraestrucutura + Regla"
-</p>
+    <h2>Redes</h2>
+    <p class="subtitulo">¿Qué es una red de conexión a internet?</p>
+    <p>
+      Una red de conexión a internet es el conjunto de dispositivos, medios (cable, fibra, Wi-Fi)
+      y reglas que permiten la comunicación entre dispositivos a través de internet. Es decir,
+      <strong>"Infraestructura + Reglas"</strong>.
+    </p>
   </section>
 
   <section class="redes modulos">
     <h2>Protocolos</h2>
-    <p>Contenido para los protocolos</p>
+    <p>
+      Los protocolos son el conjunto de reglas y convenciones que definen cómo se
+      comunican los dispositivos: cómo se formatean los datos, cómo se envían, cómo
+      se reciben y cómo se manejan los errores.
+    </p>
 
-     <p>Los protocolos con el conjunto de reglas y convecciones que definen cómo se 
-      comunican los dispositos: Cómo se formatean los datos, cómo se envían, cómo 
-      se reciben u cómo se manejan los errores.
-          </p>
+    <p class="subtitulo">Ejemplos clave:</p>
+    <ul class="lista-protocolos">
+      <li><strong>HTTP/HTTPS:</strong> Para la web.</li>
+      <li><strong>FTP:</strong> Para transferencia de archivos.</li>
+      <li><strong>SMTP/IMAP/POP3:</strong> Para correo electrónico.</li>
+      <li><strong>TCP/IP:</strong> Base de internet.</li>
+      <li><strong>DNS:</strong> Traduce nombres de dominio a direcciones IP.</li>
+    </ul>
+  </section>
 
-        <p>Ejemplos clave:</p>
-        <ul class=".seccion-derecha ul">
-          <li class=".seccion-derecha li">HTTP/HTTPS: Para la web.</li>
-          <li>FTP: Para transferencia de archivos.</li>
-          <li>SMTP/IMAP/POP3: Para correo electrónico.</li>
-          <li>TCP/IP: Base de internet.</li>
-          <li>DNS: Traduce nombres de dominios a direciones IP</li>
-      </ul>
-    </section>
+  <section class="redes modulos">
+    <h2>Protocolos Packet Tracer</h2>
+    <p>Selecciona un protocolo para ver su funcionamiento y cómo se configura en Cisco Packet Tracer:</p>
 
+    <div class="botones">
+      <button
+        type="button"
+        [class.activo]="protocoloAbierto === 'http'"
+        (click)="abrirProtocolo('http')">
+        HTTP / HTTPS
+      </button>
+      <button
+        type="button"
+        [class.activo]="protocoloAbierto === 'ftp'"
+        (click)="abrirProtocolo('ftp')">
+        FTP
+      </button>
+      <button
+        type="button"
+        [class.activo]="protocoloAbierto === 'correo'"
+        (click)="abrirProtocolo('correo')">
+        Correo
+      </button>
+      <button
+        type="button"
+        [class.activo]="protocoloAbierto === 'tcpip'"
+        (click)="abrirProtocolo('tcpip')">
+        TCP / IP
+      </button>
+      <button
+        type="button"
+        [class.activo]="protocoloAbierto === 'dns'"
+        (click)="abrirProtocolo('dns')">
+        DNS
+      </button>
+    </div>
+  </section>
 
-    <section class="redes modulos">
-      <h2>Protocolos Packet tracert </h2>
-      
-      <div class="botones">
-        <button (click)="protocoloAbierto = 'http'">HTTP/HTTPS</button>
-        <button (click) ="protocoloAbierto = 'ftp'">FTP</button>
-        <button (click) ="protocoloAbierto = 'correo'">correo</button>
-        <button (click) ="protocoloAbierto = 'tcpip'">TCP/IP</button>
-        <button (click) ="protocoloAbierto = 'dns'">DNS</button>
-      </div>
-    </section>
-
-    <div 
+  <div
     class="modal"
     *ngIf="protocoloAbierto"
-    (click)="protocoloAbierto = null">
-    >
+    (click)="cerrarProtocolo()">
 
     <div class="ventana" (click)="$event.stopPropagation()">
-      <button class="cerrar" (click)="protocoloAbierto = null">Cerrar </button>
-    
-    <div *ngIf="protocoloAbierto === 'http'">
-      <h3>HTTP/HTTPS</h3>
-      <p>HTTP (Hypertext Transfer Protocol) y HTTPS (HTTP Secure) son protocolos de comunicación utilizados en la web. HTTP se utiliza para transferir datos entre un cliente (como un navegador web) y un servidor web, mientras que HTTPS es la versión segura de HTTP, que cifra los datos para proteger la privacidad y seguridad de la información transmitida.</p>
-      
-    </div>
-    
-    
-    
-    </div>
+      <button type="button" class="cerrar" (click)="cerrarProtocolo()" aria-label="Cerrar">✕</button>
 
+      <div *ngIf="protocoloAbierto === 'http'" class="detalle-protocolo">
+        <span class="badge">Puertos 80 / 443</span>
+        <h3>HTTP / HTTPS</h3>
+        <p>
+          <strong>HTTP</strong> (Hypertext Transfer Protocol) y <strong>HTTPS</strong> (HTTP Secure) son protocolos de comunicación utilizados en la web. HTTP transfiere datos entre un cliente (navegador) y un servidor web, mientras que HTTPS cifra esa comunicación con TLS/SSL para proteger la privacidad e integridad de la información.
+        </p>
+        <h4>En Packet Tracer:</h4>
+        <ul>
+          <li>En un servidor, abre <strong>Services &gt; HTTP</strong> y activa HTTP y/o HTTPS.</li>
+          <li>Puedes editar el archivo <code>index.html</code> para personalizar la página web.</li>
+          <li>Desde un PC cliente, entra a <strong>Desktop &gt; Web Browser</strong> e ingresa la IP del servidor o su dominio.</li>
+        </ul>
+      </div>
 
+      <div *ngIf="protocoloAbierto === 'ftp'" class="detalle-protocolo">
+        <span class="badge">Puertos 20 / 21</span>
+        <h3>FTP (File Transfer Protocol)</h3>
+        <p>
+          Es un protocolo estándar de red utilizado para transferir archivos entre un cliente y un servidor sobre una red TCP/IP, permitiendo subir, descargar, listar y eliminar archivos de forma remota.
+        </p>
+        <h4>En Packet Tracer:</h4>
+        <ul>
+          <li>En el servidor, ve a <strong>Services &gt; FTP</strong>, activa el servicio y crea un usuario con contraseña y permisos (Read, Write, Delete, Rename, List).</li>
+          <li>Desde un PC cliente, abre <strong>Desktop &gt; Command Prompt</strong> y ejecuta <code>ftp &lt;IP_del_servidor&gt;</code>.</li>
+          <li>Usa comandos como <code>dir</code>, <code>put archivo</code> y <code>get archivo</code> para probar la transferencia.</li>
+        </ul>
+      </div>
+
+      <div *ngIf="protocoloAbierto === 'correo'" class="detalle-protocolo">
+        <span class="badge">Puertos 25 / 110 / 143</span>
+        <h3>Correo Electrónico (SMTP / POP3 / IMAP)</h3>
+        <p>
+          El servicio de correo utiliza varios protocolos: <strong>SMTP</strong> se encarga de enviar correos desde el cliente al servidor (y entre servidores), mientras que <strong>POP3</strong> e <strong>IMAP</strong> permiten recibir y consultar los mensajes en el buzón del usuario.
+        </p>
+        <h4>En Packet Tracer:</h4>
+        <ul>
+          <li>En el servidor, ve a <strong>Services &gt; EMAIL</strong>, activa SMTP y POP3, define el dominio (ej. <code>correo.local</code>) y crea las cuentas de usuario.</li>
+          <li>En cada PC, abre <strong>Desktop &gt; Email</strong> y configura nombre, dirección de correo, servidor de entrada (POP3) y salida (SMTP) con la IP o dominio del servidor.</li>
+          <li>Envía mensajes entre PCs para verificar la entrega en la bandeja de entrada.</li>
+        </ul>
+      </div>
+
+      <div *ngIf="protocoloAbierto === 'tcpip'" class="detalle-protocolo">
+        <span class="badge">Capas de Transporte y Red</span>
+        <h3>TCP / IP</h3>
+        <p>
+          Es la arquitectura de protocolos que sirve como base de internet. <strong>IP</strong> (Internet Protocol) se encarga del direccionamiento lógico y el enrutamiento de paquetes entre redes, mientras que <strong>TCP</strong> (Transmission Control Protocol) garantiza una entrega confiable, ordenada y sin errores mediante acuses de recibo.
+        </p>
+        <h4>En Packet Tracer:</h4>
+        <ul>
+          <li>Configura la dirección IP, máscara de subred y puerta de enlace (Gateway) en <strong>Desktop &gt; IP Configuration</strong> de cada equipo o en las interfaces del router.</li>
+          <li>Verifica la conectividad con <code>ping &lt;IP&gt;</code> y el recorrido con <code>tracert &lt;IP&gt;</code> en Command Prompt.</li>
+          <li>Usa el modo <strong>Simulation</strong> para observar los paquetes TCP, IP y el handshake de 3 vías paso a paso.</li>
+        </ul>
+      </div>
+
+      <div *ngIf="protocoloAbierto === 'dns'" class="detalle-protocolo">
+        <span class="badge">Puerto 53</span>
+        <h3>DNS (Domain Name System)</h3>
+        <p>
+          Es el sistema encargado de traducir nombres de dominio legibles para las personas (como <code>www.ejemplo.com</code>) en direcciones IP numéricas que los dispositivos utilizan para comunicarse en la red.
+        </p>
+        <h4>En Packet Tracer:</h4>
+        <ul>
+          <li>En el servidor DNS, abre <strong>Services &gt; DNS</strong>, activa el servicio y agrega un registro tipo <strong>A Record</strong> con el nombre del dominio y la IP del servidor destino.</li>
+          <li>Asigna la IP del servidor DNS en la configuración IP de cada PC cliente (o mediante el servidor DHCP).</li>
+          <li>Prueba abriendo el navegador del PC con el nombre del dominio o ejecutando <code>nslookup &lt;dominio&gt;</code>.</li>
+        </ul>
+      </div>
     </div>
+  </div>
 </div>

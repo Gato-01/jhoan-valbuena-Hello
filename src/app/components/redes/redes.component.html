@@ -8,6 +8,43 @@
       <strong>"Infraestructura + Reglas"</strong>.
     </p>
   </section>
+  <section class="redes modulos">
+  <h2>Tipos de Porocolos de enrutamiento</h2>
+  <p>La conexionde protocolos de enrutamiento de una red, segun la necesidad y de los sistemas de infraestrcuturas
+    requeridos, <strong>RIP, EIGRP, OSPF, RIP2</strong>la idea es poder exponer todos estos sus caracterisitcas y hacer ejemplos de sus funcionen 
+    con modelos en Cisco Packet tracert. 
+  </p>
+
+  <div class="botones">
+    <button
+      type="button"
+      [class.activo]="protocoloAbierto === 'RIP'"
+      (click)="abrirProtocolo('RIP')"> 
+    </button>
+    <button
+      type="button"
+      [class.activo]="protocoloAbierto === 'EIGRP'"
+      (click)="abrirProtocolo('EIGRP')">
+    </button>
+    <button
+      type="button"
+      [class.activo]="protocoloAbierto === 'OSPF'"
+      (click)="abrirProtocolo('OSPF')">
+    </button>
+    <button
+      type="button"
+      [class.activo]="protocoloAbierto === 'RIP2'"
+      (click)="abrirProtocolo('RIP2')">
+    </button>
+
+
+
+
+  </div>
+
+  </section>
+ 
+  
 
   <section class="redes modulos">
     <h2>Protocolos</h2>
@@ -140,8 +177,22 @@
           <li>En el servidor DNS, abre <strong>Services &gt; DNS</strong>, activa el servicio y agrega un registro tipo <strong>A Record</strong> con el nombre del dominio y la IP del servidor destino.</li>
           <li>Asigna la IP del servidor DNS en la configuración IP de cada PC cliente (o mediante el servidor DHCP).</li>
           <li>Prueba abriendo el navegador del PC con el nombre del dominio o ejecutando <code>nslookup &lt;dominio&gt;</code>.</li>
+        </ul>        
+      </div>   
+
+      <div *ngIf="protocoloAbierto === 'RIP'" class="detalle-protocolo">
+        <span class="badge">Vector distancia * Max. Saltos</span>
+        <h3>RIP (Routing Information Protocol)</h3>
+        <p>
+
+        </p>
+        <h4> Ejemplo pacte tracert</h4>
+        <ul>
+          <li>Entra al CLI del router en modo configuracuin global(<code>configure terminal.</code>)</li>
+          <li>Activa el protocolo RIP con <code>router rip</code> y decalra tus redes con <code>network &lt;red&gt;</code>< /li>
         </ul>
+        <img src="" alt="">
       </div>
-    </div>
+    </div>    
   </div>
 </div>
